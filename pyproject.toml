@@ -9,6 +9,7 @@ authors = [
 requires-python = ">=3.12"
 dependencies = [
     "netmiko>=4.8.0",
+    "pandas>=3.1.2",
 ]
 
 
