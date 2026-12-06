@@ -1,0 +1,21 @@
+[project]
+name = "networkautomation"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "Boopathy-v", email = "boopathybme@gmail.com" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "netmiko>=4.8.0",
+]
+
+
+
+
+[project.scripts]
+networkautomation = "networkautomation:main"
+
+[tool.uv]
+package = false
