@@ -1,11 +1,21 @@
+from netmiko import ConnectHandler
 import pandas as pd
 
-data = {
-    "Hostname":["sw1","sw2","sw3","sw4"],
-    "IP":["10.10.10.1","10.10.10.2","10.10.10.3","10.10.10.4"],
-    "Location":["chennai", "Hyd","Blr", "Kochi"]
-}
+sheet = pd.read_excel("../devices_list.xlsx")
 
-a = pd.DataFrame(data)
+for index, row in sheet.iterrows():
 
-print (a.loc[1]["IP"])
+
+
+    device = {
+    'device_type':'cisco_ios',
+    'host': str(row["IP"]),
+    'username': 'admin',
+    'password':'admin'
+    }
+
+
+    with ConnectHandler(**device) as conn:
+        print(conn.send_command("sh ver"), index)
+
+
